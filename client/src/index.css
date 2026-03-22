@@ -1,0 +1,334 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cosmic-purple: #9664ff;
+  --color-cosmic-pink: #ff50c8;
+  --color-cosmic-cyan: #00c8ff;
+  --color-cosmic-green: #00ff88;
+  --color-cosmic-deep: #060312;
+  --color-cosmic-void: #0a0520;
+  
+  --animate-glowPulse: glowPulse 4s ease-in-out infinite;
+  --animate-shootingStar: shootingStar 7s linear infinite;
+  --animate-orbit: orbit 3s linear infinite;
+  --animate-starTwinkle: starTwinkle 2.5s ease-in-out infinite;
+  --animate-borderFlow: borderFlow 3s ease infinite;
+
+  --animate-fadeInUp: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fadeInDown: fadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fadeInLeft: fadeInLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fadeInRight: fadeInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fadeInScale: fadeInScale 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-appGlow: appGlow 4s ease-in-out infinite;
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes appGlow {
+    0%, 100% { box-shadow: 0 4px 30px rgba(150, 80, 255, 0.2), inset 0 0 10px rgba(150, 80, 255, 0.1); border-bottom-color: rgba(150, 80, 255, 0.3); }
+    50% { box-shadow: 0 10px 40px rgba(150, 80, 255, 0.5), inset 0 0 20px rgba(150, 80, 255, 0.3); border-bottom-color: rgba(150, 80, 255, 0.8); }
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { text-shadow: 0 0 10px rgba(150,80,255,0.7), 0 0 25px rgba(150,80,255,0.4); }
+    50% { text-shadow: 0 0 16px rgba(180,100,255,1), 0 0 45px rgba(150,80,255,0.8), 0 0 80px rgba(100,50,200,0.4); }
+  }
+  @keyframes glowPulseIntense {
+    0%, 100% { text-shadow: 0 0 12px rgba(150,80,255,0.8), 0 0 30px rgba(150,80,255,0.5); }
+    50% { text-shadow: 0 0 20px rgba(255,100,255,1), 0 0 55px rgba(255,80,200,0.9), 0 0 100px rgba(150,80,255,0.6); }
+  }
+  @keyframes shootingStar {
+    0% { transform: translate(0,0); opacity: 1; }
+    100% { transform: translate(200px,100px); opacity: 0; }
+  }
+  @keyframes borderFlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  @keyframes orbit {
+    from { transform: rotate(0deg) translateX(18px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(18px) rotate(-360deg); }
+  }
+  @keyframes starTwinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.4); }
+  }
+}
+
+/* 
+=========================================
+PROJECT THEME & AESTHETIC DIRECTION     
+=========================================
+This project carries a theme of cosmic solitude and digital connectivity. 
+It blends the vast, unexplored mystery of outer space with the modern reality of remote work and technology.
+
+Core elements contributing to this theme:
+- Technological Isolation: The central figure of an astronaut sitting alone on a planet while using a laptop suggests a "work from anywhere" concept taken to the ultimate extreme.
+- Vastness vs. Focus: The tiny scale of the astronaut compared to the massive purple planet and the infinite starry background highlights the insignificance of man against the universe.
+- Synthwave/Dreamy Aesthetic: Vibrant purples, deep blues, and neon-like pink highlights create a futuristic, lo-fi, or "vaporwave" mood.
+- Wonder and Exploration: Shooting stars, jagged alien landscapes, and nearby celestial bodies reinforce discovery and peaceful space exploration.
+=========================================
+*/
+
+/* Custom Webkit Scrollbar Synthwave Theme */
+::-webkit-scrollbar {
+  width: 12px;
+  background-color: #060312; /* cosmic deep blue */
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0520; /* cosmic void */
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.8);
+  border-left: 1px solid rgba(150, 100, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #b088f9, #ff50c8, #9664ff);
+  border-radius: 10px;
+  border: 3px solid #0a0520; /* creates padded look inside track */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ff50c8, #00c8ff);
+  box-shadow: 0 0 10px rgba(255, 80, 200, 0.8);
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+@layer utilities {
+  .text-shadow-neon {
+    text-shadow: 0 0 5px rgba(216, 180, 254, 0.8), 0 0 10px rgba(216, 180, 254, 0.6), 0 0 20px rgba(168, 85, 247, 0.8), 0 0 40px rgba(147, 51, 234, 1);
+  }
+  .neon-border {
+    box-shadow: 0 0 5px rgba(168, 85, 247, 0.8), inset 0 0 5px rgba(168, 85, 247, 0.8);
+    border: 1px solid rgba(216, 180, 254, 0.8);
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(168, 85, 247, 0.5)); }
+  50% { filter: drop-shadow(0 0 15px rgba(168, 85, 247, 1)); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* For the glowing outline text */
+.text-outline-neon {
+  color: transparent;
+  -webkit-text-stroke: 1px #d8b4fe;
+  text-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
+}
+
+/* ── LAYER 1: Screen ambient glow ── */
+.screen-glow {
+  background: radial-gradient(
+    ellipse 90% 80% at 50% 50%,
+    rgba(96, 216, 255, 0.07) 0%,
+    transparent 70%
+  );
+}
+
+/* ── LAYER 2: Text glow — 3 intensity levels ── */
+.glow-text-soft {
+  text-shadow:
+    0 0 8px  rgba(96, 216, 255, 0.6),
+    0 0 20px rgba(96, 216, 255, 0.3);
+}
+
+.glow-text-medium {
+  text-shadow:
+    0 0 6px  rgba(96, 216, 255, 0.9),
+    0 0 16px rgba(96, 216, 255, 0.5),
+    0 0 32px rgba(96, 216, 255, 0.2);
+}
+
+.glow-text-intense {
+  text-shadow:
+    0 0 4px  rgba(96, 216, 255, 1),
+    0 0 12px rgba(96, 216, 255, 0.8),
+    0 0 30px rgba(96, 216, 255, 0.5),
+    0 0 60px rgba(96, 216, 255, 0.2);
+}
+
+/* Green variant */
+.glow-text-green {
+  text-shadow:
+    0 0 6px  rgba(0, 255, 136, 0.9),
+    0 0 16px rgba(0, 255, 136, 0.5),
+    0 0 32px rgba(0, 255, 136, 0.2);
+}
+
+/* Red/alert variant */
+.glow-text-red {
+  text-shadow:
+    0 0 6px  rgba(255, 68, 68, 0.9),
+    0 0 16px rgba(255, 68, 68, 0.5),
+    0 0 32px rgba(255, 68, 68, 0.2);
+}
+
+/* ── LAYER 3: Border + box glow ── */
+.glow-border-soft {
+  border: 0.5px solid rgba(96, 216, 255, 0.5);
+  box-shadow:
+    0 0 8px  rgba(96, 216, 255, 0.2),
+    inset 0 0 8px rgba(96, 216, 255, 0.04);
+}
+
+.glow-border-medium {
+  border: 0.5px solid rgba(96, 216, 255, 0.7);
+  box-shadow:
+    0 0 12px rgba(96, 216, 255, 0.4),
+    0 0 24px rgba(96, 216, 255, 0.15),
+    inset 0 0 12px rgba(96, 216, 255, 0.06);
+}
+
+.glow-border-intense {
+  border: 1px solid rgba(96, 216, 255, 0.9);
+  box-shadow:
+    0 0 16px rgba(96, 216, 255, 0.6),
+    0 0 40px rgba(96, 216, 255, 0.3),
+    0 0 80px rgba(96, 216, 255, 0.1),
+    inset 0 0 20px rgba(96, 216, 255, 0.08);
+}
+
+.glow-border-green {
+  border: 0.5px solid rgba(0, 255, 136, 0.6);
+  box-shadow:
+    0 0 10px rgba(0, 255, 136, 0.3),
+    inset 0 0 8px rgba(0, 255, 136, 0.05);
+}
+
+/* ── LAYER 4: Moving scanline ── */
+.scanline-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanline-container::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(96, 216, 255, 0.4),
+    transparent
+  );
+  box-shadow: 0 0 6px rgba(96, 216, 255, 0.8);
+  opacity: 0;
+  animation: scanLine 4s linear infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.scanline-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(96, 216, 255, 0.012) 3px,
+    rgba(96, 216, 255, 0.012) 4px
+  );
+  pointer-events: none;
+  z-index: 9;
+}
+
+/* ── LAYER 5: Edge bloom ── */
+.edge-bloom {
+  position: relative;
+}
+
+.edge-bloom::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg,   transparent 70%, rgba(96,216,255,0.08) 100%),
+    linear-gradient(180deg, transparent 70%, rgba(96,216,255,0.06) 100%),
+    linear-gradient(90deg,  rgba(96,216,255,0.05) 0%, transparent 15%),
+    linear-gradient(270deg, rgba(96,216,255,0.05) 0%, transparent 15%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── LAYER 6: CSS filter on section ── */
+.glow-filter {
+  filter: saturate(1.4) brightness(1.08) contrast(1.05);
+}
+
+/* Dot/circle glow */
+.glow-dot-green {
+  background: #00ff88 !important;
+  box-shadow:
+    0 0 4px  rgba(0, 255, 136, 1),
+    0 0 10px rgba(0, 255, 136, 0.7),
+    0 0 20px rgba(0, 255, 136, 0.3) !important;
+}
+
+.glow-dot-cyan {
+  background: #60d8ff !important;
+  box-shadow:
+    0 0 4px  rgba(96, 216, 255, 1),
+    0 0 10px rgba(96, 216, 255, 0.7),
+    0 0 20px rgba(96, 216, 255, 0.3) !important;
+}
+
+/* ── CSS Variable System ── */
+:root {
+  --glow-cyan-soft:    0 0 8px rgba(96,216,255,0.6), 0 0 20px rgba(96,216,255,0.3);
+  --glow-cyan-medium:  0 0 8px rgba(96,216,255,0.9), 0 0 20px rgba(96,216,255,0.5), 0 0 40px rgba(96,216,255,0.2);
+  --glow-cyan-intense: 0 0 4px rgba(96,216,255,1),   0 0 16px rgba(96,216,255,0.8), 0 0 40px rgba(96,216,255,0.4);
+  --glow-green:        0 0 8px rgba(0,255,136,0.8),  0 0 20px rgba(0,255,136,0.4);
+  --glow-red:          0 0 8px rgba(255,68,68,0.8),  0 0 20px rgba(255,68,68,0.4);
+  --glow-border-cyan:  0 0 12px rgba(96,216,255,0.4), inset 0 0 8px rgba(96,216,255,0.05);
+  --glow-border-green: 0 0 10px rgba(0,255,136,0.3),  inset 0 0 6px rgba(0,255,136,0.04);
+}
