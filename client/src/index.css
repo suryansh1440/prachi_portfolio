@@ -70,6 +70,13 @@
     0%, 100% { opacity: 0.3; transform: scale(1); }
     50% { opacity: 1; transform: scale(1.4); }
   }
+  --font-inter: "Inter", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "Inter", monospace;
+}
+
+:root {
+  font-family: "Inter", sans-serif;
 }
 
 /* 
@@ -113,9 +120,30 @@ Core elements contributing to this theme:
 ::view-transition-group(*),
 ::view-transition-old(*),
 ::view-transition-new(*) {
-
   animation-duration: 0.25s;
   animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Makes ALL text crisper on dark backgrounds */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Stronger base text color */
+body {
+  color: rgba(220, 210, 255, 0.90);
+}
+
+/* All headings get a subtle glow */
+h1, h2, h3 {
+  text-shadow: 0 0 30px rgba(150, 80, 255, 0.4);
+}
+
+/* All paragraph text is more readable */
+p {
+  color: rgba(210, 200, 240, 0.80);
+  line-height: 1.7;
 }
 
 @layer utilities {
@@ -127,6 +155,7 @@ Core elements contributing to this theme:
     border: 1px solid rgba(216, 180, 254, 0.8);
   }
 }
+
 
 @keyframes float {
   0% { transform: translateY(0px); }

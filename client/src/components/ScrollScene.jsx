@@ -91,7 +91,7 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
 
     const updateHeight = () => {
       if (contentWrapperRef.current) {
-        const wrapperTop = 235 * (window.innerHeight / 100);
+        const wrapperTop = (window.innerWidth >= 768 ? 300 : 320) * (window.innerHeight / 100);
         const totalHeight = wrapperTop + contentWrapperRef.current.offsetHeight;
         setContainerHeight(`${totalHeight}px`);
       }
@@ -183,7 +183,7 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
         ) : (
           <canvas
             ref={canvasRef}
-            style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.9)' }}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.5)' }}
           />
         )}
       </div>
@@ -191,21 +191,39 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
       {/* ─────────────────────────────────────────────
           HOME SECTION - Mobile Responsive
       ───────────────────────────────────────────── */}
-      <div id="home" className="absolute top-[15vh] md:top-[20vh] left-[5vw] md:left-[8vw] right-[5vw] md:right-auto z-10 pointer-events-auto flex flex-col gap-4 md:gap-6 max-w-2xl animate-fadeInLeft scroll-mt-[15vh] md:scroll-mt-[20vh]" style={{ animationDelay: '0.2s' }}>
+      <div id="home" className="absolute top-[15vh] md:top-[20vh] left-[5vw] md:left-[8vw] right-[5vw] md:right-auto z-10 pointer-events-auto flex flex-col gap-2 md:gap-3 max-w-2xl animate-fadeInLeft scroll-mt-[15vh] md:scroll-mt-[20vh]" style={{ animationDelay: '0.2s' }}>
 
-        <div className="flex items-center gap-2 md:gap-3 font-mono text-[9px] md:text-[10px] tracking-[2px] text-[#00ff88]">
+        <div className="flex items-center gap-2 md:gap-3 font-mono text-[11px] md:text-[12px] tracking-[3px] font-medium text-[#00ff88]"
+             style={{
+               textShadow: '0 0 10px rgba(0,255,136,0.7)',
+               opacity: 0.95
+             }}>
           <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-[#00ff88] animate-pulse" style={{ boxShadow: '0 0 10px #00ff88' }} />
           <span>{personalInfo.status}</span>
         </div>
 
-        <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-full border border-[#9664ff]/50 bg-[#0a0520]/60 backdrop-blur-md flex items-center justify-center overflow-hidden transition-all duration-300 hover:shadow-[0_0_35px_rgba(150,100,255,0.4)]" style={{ boxShadow: '0 0 30px rgba(150, 100, 255, 0.2)' }}>
-          <div className="absolute top-4 left-4 md:top-5 md:left-5 w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-[#ff50c8] shadow-[0_0_12px_#ff50c8] z-10 animate-pulse" />
-          <img src={personalInfo.image} className="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity duration-500" alt={personalInfo.name} />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0520] via-transparent to-transparent opacity-50 pointer-events-none" />
+        <div className="rounded-full p-[2px] transition-all duration-300 hover:shadow-[0_0_35px_rgba(150,100,255,0.4)]"
+             style={{
+               background: 'linear-gradient(135deg,rgba(150,80,255,0.8),rgba(255,80,200,0.7),rgba(0,200,255,0.6))',
+               boxShadow: '0 0 20px rgba(150,80,255,0.4), 0 0 40px rgba(150,80,255,0.2)',
+               width: 'fit-content'
+             }}>
+          <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-full bg-[#0a0520] flex items-center justify-center overflow-hidden">
+            <div className="absolute top-4 left-4 md:top-5 md:left-5 w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-[#ff50c8] shadow-[0_0_12px_#ff50c8] z-10 animate-pulse" />
+            <img src={personalInfo.image} className="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity duration-500" alt={personalInfo.name} style={{ filter:'saturate(0.9) contrast(1.05)' }} />
+          </div>
         </div>
 
-        <div className="mt-1 md:mt-2">
-          <h1 className="font-mono text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-[4px] md:tracking-[6px] leading-[1.2]" style={{ textShadow: '0 0 15px rgba(150, 80, 255, 0.8), 0 0 30px rgba(150, 80, 255, 0.4)' }}>
+        <div className="mt-0.5 md:mt-1">
+          <h1 className="font-mono text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white tracking-[4px] md:tracking-[6px] leading-[1.0]"
+              style={{
+                textShadow: `
+                  0 0 20px rgba(150,80,255,0.9),
+                  0 0 40px rgba(150,80,255,0.6),
+                  0 0 80px rgba(150,80,255,0.3),
+                  2px 2px 0px rgba(0,0,0,0.8)
+                `
+              }}>
             {personalInfo.name.split(' ').map((word, i) => (
               <React.Fragment key={i}>
                 {word}
@@ -215,18 +233,23 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
           </h1>
         </div>
 
-        <div className="flex flex-wrap gap-2 md:gap-3 mt-1 md:mt-2">
+        <div className="flex flex-wrap gap-2 md:gap-3 mt-0">
           {contactInfo.socials.map((social) => (
             <a key={social.name} href={social.url} target="_blank" rel="noreferrer"
-              className={`flex items-center gap-1.5 md:gap-2 px-3 md:px-4 py-1.5 md:py-2 border ${social.border} rounded ${social.color} ${social.bg} hover:bg-white/10 transition-all font-mono text-[9px] md:text-[10px] tracking-[1px]`}
-              onMouseEnter={(e) => e.currentTarget.style.boxShadow = `0 0 15px ${social.shadow}`}
-              onMouseLeave={(e) => e.currentTarget.style.boxShadow = 'none'}>
-              <span className="text-xs md:text-sm">{social.icon}</span> {social.name.toUpperCase()}
+              className="flex items-center gap-1.5 md:gap-2 px-5 py-2.5 font-mono text-[10px] tracking-[2px] transition-all duration-200 hover:scale-[1.02]"
+              style={{
+                background: 'rgba(150,80,255,0.12)',
+                border: '0.5px solid rgba(150,80,255,0.55)',
+                color: 'rgba(200,160,255,0.9)',
+                boxShadow: '0 0 12px rgba(150,80,255,0.15), inset 0 0 8px rgba(150,80,255,0.05)',
+                textShadow: '0 0 6px rgba(150,80,255,0.5)'
+              }}>
+              <span className="text-xs md:text-sm">▣ {social.icon}</span> {social.name.toUpperCase()}
             </a>
           ))}
         </div>
 
-        <div className="flex flex-col sm:flex-row flex-wrap gap-3 md:gap-4 mt-4 md:mt-8">
+        <div className="flex flex-col sm:flex-row flex-wrap gap-3 md:gap-4 mt-2 md:mt-4">
           <button 
             onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
             className="flex items-center justify-center gap-2 md:gap-3 px-6 md:px-8 py-3 md:py-4 border border-[#9664ff]/40 rounded-xl bg-gradient-to-r from-[#14052a]/80 to-[#0a0520]/80 text-[#9664ff] hover:border-[#9664ff] hover:shadow-[0_0_20px_rgba(150,100,255,0.4)] transition-all font-mono text-[12px] md:text-[14px] tracking-[3px] md:tracking-[4px] uppercase group"
@@ -260,11 +283,11 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
             <div key={spec.id} className="animate-float" style={{ animationDelay: spec.delay }}>
               <div className={`group relative w-full rounded-xl border ${c.border} bg-gradient-to-r from-[#0a0520]/80 to-transparent p-4 md:p-5 backdrop-blur-md transition-all duration-500 ${c.hoverBorder} hover:translate-x-[-5px] md:hover:translate-x-[-10px] ${c.shadowHover} cursor-pointer`}>
                 <div className={`absolute top-0 right-0 h-full w-1 ${c.accent} transition-all duration-500 ${c.groupHoverBg} ${c.groupHoverShadow}`} />
-                <div className={`font-mono ${c.text} text-[11px] md:text-[13px] mb-1 md:mb-2 tracking-[2px] flex justify-between items-center`}>
+                <div className={`font-mono ${c.text} text-[13px] md:text-[15px] mb-1 md:mb-2 tracking-[2px] flex justify-between items-center`}>
                   <span>{spec.title}</span>
-                  <span className="text-base md:text-lg">{spec.icon}</span>
+                  <span className="text-lg md:text-xl">{spec.icon}</span>
                 </div>
-                <div className="text-white/70 text-[10px] md:text-[11px] font-mono tracking-wide leading-relaxed">{spec.description}</div>
+                <div className="text-white/70 text-[12px] md:text-[13px] font-mono tracking-wide leading-relaxed">{spec.description}</div>
               </div>
             </div>
           );
@@ -285,14 +308,14 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
 
         <div className="flex-1 bg-[#0a0520]/60 backdrop-blur-md border border-[#9664ff]/30 p-5 md:p-8 rounded-2xl shadow-[0_0_30px_rgba(150,80,255,0.1)] relative overflow-hidden group hover:border-[#9664ff]/60 transition-colors scroll-reveal opacity-0" style={{ animationDelay: '0.2s' }}>
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#9664ff] to-[#00c8ff] opacity-50 group-hover:opacity-100 transition-opacity" />
-          <h2 className="font-mono text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-[#b088f9] mb-4 md:mb-6 tracking-widest">ABOUT ME</h2>
+          <h2 className="font-mono text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-[#b088f9] mb-4 md:mb-6 tracking-widest">ABOUT ME</h2>
           {personalInfo.aboutMe.map((para, i) => (
-            <p key={i} className="font-mono text-white/80 text-xs md:text-sm leading-relaxed mb-3 md:mb-4 tracking-wide">{para}</p>
+            <p key={i} className="font-mono text-white/80 text-sm md:text-base leading-relaxed mb-3 md:mb-4 tracking-wide">{para}</p>
           ))}
         </div>
 
         <div className="flex-1 flex flex-col gap-4 md:gap-6 scroll-reveal opacity-0" style={{ animationDelay: '0.4s' }}>
-          <h2 className="font-mono text-xl md:text-2xl font-bold text-white tracking-widest pl-3 border-l-4 border-[#00ff88]">EDUCATION LOG</h2>
+          <h2 className="font-mono text-2xl md:text-3xl font-bold text-white tracking-widest pl-3 border-l-4 border-[#00ff88]">EDUCATION LOG</h2>
           <div className="flex flex-col gap-4 md:gap-6 mt-1 md:mt-2">
             {educationLog.map((edu) => {
               const c = {
@@ -316,7 +339,7 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
       {/* ─────────────────────────────────────────────
           CAPABILITY SECTION (Radar Chart) - Mobile Responsive
       ───────────────────────────────────────────── */}
-      <div className="absolute top-[175vh] left-[3vw] right-[3vw] md:left-[5vw] md:right-[5vw] z-10 pointer-events-auto flex flex-col items-center">
+      <div className="absolute top-[215vh] left-[3vw] right-[3vw] md:left-[5vw] md:right-[5vw] z-10 pointer-events-auto flex flex-col items-center">
         <div className="w-full flex flex-col md:flex-row gap-6 md:gap-8 px-[2vw] md:px-[3vw] scroll-mt-[15vh] md:scroll-mt-[20vh]">
           {/* Radar Chart */}
           <div className="md:w-1/3 bg-[#060312]/80 backdrop-blur-md border border-[#00c8ff]/30 p-5 md:p-8 rounded-2xl flex flex-col items-center justify-center relative overflow-hidden scroll-reveal opacity-0" style={{ animationDelay: '0.1s' }}>
@@ -363,10 +386,10 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
               return (
                 <div key={cap.id} className={`flex flex-col p-4 md:p-6 border ${c.border} ${c.bg} backdrop-blur-sm rounded-xl transition-all duration-300 ${c.hover} scroll-reveal opacity-0 translate-y-20`} style={{ animationDelay: cap.delay }}>
                   <div className="flex items-center gap-3 md:gap-4 mb-3 md:mb-4">
-                    <span className={`${c.text} text-xl md:text-2xl`}>{cap.icon}</span>
-                    <h3 className="font-mono text-white tracking-[2px] text-xs md:text-sm font-bold">{cap.title}</h3>
+                    <span className={`${c.text} text-2xl md:text-3xl`}>{cap.icon}</span>
+                    <h3 className="font-mono text-white tracking-[2px] text-sm md:text-base font-bold">{cap.title}</h3>
                   </div>
-                  <p className="font-mono text-white/70 text-[10px] md:text-xs leading-relaxed italic">{cap.description}</p>
+                  <p className="font-mono text-white/70 text-xs md:text-sm leading-relaxed italic">{cap.description}</p>
                 </div>
               );
             })}
@@ -380,12 +403,12 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
       <div
         id="projects"
         ref={contentWrapperRef}
-        className="absolute top-[270vh] md:top-[235vh] left-[3vw] right-[3vw] md:left-[5vw] md:right-[5vw] z-10 pointer-events-auto flex flex-col items-center pb-[20vh] md:pb-[30vh] scroll-mt-[35vh] md:scroll-mt-[20vh]"
+        className="absolute top-[320vh] md:top-[300vh] left-[3vw] right-[3vw] md:left-[5vw] md:right-[5vw] z-10 pointer-events-auto flex flex-col items-center pb-[20vh] md:pb-[30vh] scroll-mt-[35vh] md:scroll-mt-[20vh]"
       >
 
         <div className="text-center mb-12 md:mb-16 scroll-reveal opacity-0 px-4" style={{ animationDelay: '0.1s' }}>
-          <h2 className="font-mono text-[9px] md:text-[10px] tracking-[3px] md:tracking-[4px] text-[#00c8ff] font-bold mb-3 md:mb-4 animate-pulse">// ORBITAL DEPLOYMENTS</h2>
-          <h1 className="font-mono text-3xl sm:text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-[#b088f9] tracking-widest uppercase" style={{ textShadow: '0 0 20px rgba(176, 136, 249, 0.4)' }}>
+          <h2 className="font-mono text-[11px] md:text-[12px] tracking-[3px] md:tracking-[4px] text-[#00c8ff] font-bold mb-3 md:mb-4 animate-pulse">// ORBITAL DEPLOYMENTS</h2>
+          <h1 className="font-mono text-4xl sm:text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-[#b088f9] tracking-widest uppercase" style={{ textShadow: '0 0 20px rgba(176, 136, 249, 0.4)' }}>
             MISSION ARCHIVE
           </h1>
           <div className="w-16 md:w-24 h-px bg-gradient-to-r from-transparent via-[#00c8ff] to-transparent mx-auto mt-4 md:mt-6 shadow-[0_0_8px_rgba(0,200,255,0.5)]" />
@@ -414,17 +437,17 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
 
                 <div className="w-full flex-grow p-4 md:p-6 flex flex-col justify-start">
                   <div className="flex justify-between items-center mb-3 md:mb-4">
-                    <span className="font-mono text-white/40 text-[9px] md:text-[10px] tracking-[2px] md:tracking-[3px]">MISSION_{project.id}</span>
-                    <div className={`flex items-center gap-1.5 md:gap-2 px-1.5 md:px-2 py-0.5 md:py-1 rounded text-[8px] md:text-[9px] font-mono tracking-widest font-bold ${project.bg} ${project.color} border ${project.border}`}>
+                    <span className="font-mono text-white/40 text-[11px] md:text-[12px] tracking-[2px] md:tracking-[3px]">MISSION_{project.id}</span>
+                    <div className={`flex items-center gap-1.5 md:gap-2 px-1.5 md:px-2 py-0.5 md:py-1 rounded text-[10px] md:text-[11px] font-mono tracking-widest font-bold ${project.bg} ${project.color} border ${project.border}`}>
                       <div className="w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-current animate-pulse" />
                       {project.status}
                     </div>
                   </div>
 
-                  <h3 className="font-mono text-xl md:text-2xl font-bold text-white tracking-widest mb-2 md:mb-3 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-[#b088f9] transition-all">
+                  <h3 className="font-mono text-2xl md:text-3xl font-bold text-white tracking-widest mb-2 md:mb-3 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-[#b088f9] transition-all">
                     {project.title}
                   </h3>
-                  <p className="font-mono text-white/60 text-[10px] md:text-xs leading-relaxed mb-4 md:mb-6 italic min-h-[40px] md:min-h-[50px]">{project.description}</p>
+                  <p className="font-mono text-white/60 text-xs md:text-sm leading-relaxed mb-4 md:mb-6 italic min-h-[40px] md:min-h-[50px]">{project.description}</p>
 
                   <div className="flex flex-wrap gap-1.5 md:gap-2 mb-4 md:mb-6">
                     {project.technologies.slice(0, 4).map(tech => (
@@ -487,10 +510,10 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
 
           {/* Section Header */}
           <div className="text-center mb-12 md:mb-16 scroll-reveal opacity-0 px-4" style={{ animationDelay: '0.1s' }}>
-            <h2 className="font-mono text-[9px] md:text-[10px] tracking-[3px] md:tracking-[4px] text-[#00ff88] font-bold mb-3 md:mb-4 animate-pulse">
+            <h2 className="font-mono text-[11px] md:text-[12px] tracking-[3px] md:tracking-[4px] text-[#00ff88] font-bold mb-3 md:mb-4 animate-pulse">
               // ARSENAL OF EXPERTISE
             </h2>
-            <h1 className="font-mono text-3xl sm:text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-[#00ff88] tracking-widest uppercase" style={{ textShadow: '0 0 20px rgba(0, 255, 136, 0.4)' }}>
+            <h1 className="font-mono text-4xl sm:text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-[#00ff88] tracking-widest uppercase" style={{ textShadow: '0 0 20px rgba(0, 255, 136, 0.4)' }}>
               TECHNICAL SKILLS
             </h1>
             <div className="w-16 md:w-24 h-px bg-gradient-to-r from-transparent via-[#00ff88] to-transparent mx-auto mt-4 md:mt-6 shadow-[0_0_8px_rgba(0,255,136,0.5)]" />
@@ -538,8 +561,8 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
                     </div>
 
                     <div>
-                      <div className={`font-mono text-[8px] md:text-[9px] tracking-[2px] md:tracking-[3px] ${group.color} opacity-70 mb-0.5 md:mb-1`}>SYS.MODULE</div>
-                      <h3 className="font-mono text-white text-xs md:text-sm tracking-[2px] md:tracking-[3px] font-bold leading-tight">{group.category}</h3>
+                      <div className={`font-mono text-[10px] md:text-[11px] tracking-[2px] md:tracking-[3px] ${group.color} opacity-70 mb-0.5 md:mb-1`}>SYS.MODULE</div>
+                      <h3 className="font-mono text-white text-sm md:text-base tracking-[2px] md:tracking-[3px] font-bold leading-tight">{group.category}</h3>
                     </div>
 
                     {/* Live indicator dot */}
@@ -562,7 +585,7 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
                     {group.skills.map((skill, i) => (
                       <div
                         key={skill}
-                        className={`relative font-mono text-[9px] md:text-[10px] tracking-wider px-2 md:px-3 py-1 md:py-1.5 rounded-md border ${group.border} bg-[#0a0520]/60 cursor-default overflow-hidden
+                        className={`relative font-mono text-[11px] md:text-[12px] tracking-wider px-2 md:px-3 py-1 md:py-1.5 rounded-md border ${group.border} bg-[#0a0520]/60 cursor-default overflow-hidden
                           transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0a0520]`}
                         style={{
                           transitionDelay: `${i * 25}ms`,
@@ -611,8 +634,8 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
           {/* Certificates */}
           <div className="flex-1 flex flex-col items-center xl:items-start w-full">
             <div className="text-center xl:text-left mb-8 md:mb-12 scroll-reveal opacity-0 px-4" style={{ animationDelay: '0.1s' }}>
-              <h2 className="font-mono text-[9px] md:text-[10px] tracking-[3px] md:tracking-[4px] text-[#00c8ff] font-bold mb-3 md:mb-4 animate-pulse">// VERIFIED CREDENTIALS</h2>
-              <h1 className="font-mono text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-[#00c8ff] tracking-widest uppercase" style={{ textShadow: '0 0 15px rgba(0, 200, 255, 0.4)' }}>
+              <h2 className="font-mono text-[11px] md:text-[12px] tracking-[3px] md:tracking-[4px] text-[#00c8ff] font-bold mb-3 md:mb-4 animate-pulse">// VERIFIED CREDENTIALS</h2>
+              <h1 className="font-mono text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-[#00c8ff] tracking-widest uppercase" style={{ textShadow: '0 0 15px rgba(0, 200, 255, 0.4)' }}>
                 CERTIFICATIONS
               </h1>
               <div className="w-12 md:w-16 h-px bg-gradient-to-r from-transparent via-[#00c8ff] to-transparent mx-auto xl:mx-0 mt-3 md:mt-4 opacity-50" />
@@ -632,7 +655,7 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
                       <span style={{ filter: `drop-shadow(0 0 8px ${cert.shadow})` }}>{cert.icon}</span>
                     </div>
                     <div className="flex-1 pr-12">
-                      <h3 className="font-mono text-white text-sm md:text-base tracking-wider font-bold mb-1.5 md:mb-2">{cert.title}</h3>
+                      <h3 className="font-mono text-white text-base md:text-lg tracking-wider font-bold mb-1.5 md:mb-2">{cert.title}</h3>
                       <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 font-mono text-[9px] md:text-[10px] text-white/50 tracking-widest">
                         <span>{cert.issuer}</span>
                         <span className="hidden sm:block w-1 h-1 rounded-full bg-white/20" />
@@ -658,8 +681,8 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
           {/* Achievements */}
           <div className="flex-1 flex flex-col items-center xl:items-start w-full mt-12 md:mt-16 xl:mt-0">
             <div className="text-center xl:text-left mb-8 md:mb-12 scroll-reveal opacity-0 px-4" style={{ animationDelay: '0.1s' }}>
-              <h2 className="font-mono text-[9px] md:text-[10px] tracking-[3px] md:tracking-[4px] text-[#b088f9] font-bold mb-3 md:mb-4 animate-pulse">// MILESTONES & HONORS</h2>
-              <h1 className="font-mono text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-[#b088f9] tracking-widest uppercase" style={{ textShadow: '0 0 15px rgba(176, 136, 249, 0.4)' }}>
+              <h2 className="font-mono text-[11px] md:text-[12px] tracking-[3px] md:tracking-[4px] text-[#b088f9] font-bold mb-3 md:mb-4 animate-pulse">// MILESTONES & HONORS</h2>
+              <h1 className="font-mono text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-[#b088f9] tracking-widest uppercase" style={{ textShadow: '0 0 15px rgba(176, 136, 249, 0.4)' }}>
                 ACHIEVEMENTS
               </h1>
               <div className="w-12 md:w-16 h-px bg-gradient-to-r from-transparent via-[#b088f9] to-transparent mx-auto xl:mx-0 mt-3 md:mt-4 opacity-50" />
@@ -680,10 +703,10 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
                     </div>
                     <div className="flex-1 pr-12">
                       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-2 md:mb-3">
-                        <h3 className="font-mono text-white text-sm md:text-base tracking-wider font-bold pr-0 sm:pr-4">{ach.title}</h3>
+                        <h3 className="font-mono text-white text-base md:text-lg tracking-wider font-bold pr-0 sm:pr-4">{ach.title}</h3>
                         <span className={`shrink-0 font-mono text-[8px] md:text-[9px] px-1.5 md:px-2 py-0.5 md:py-1 rounded border ${ach.border} ${ach.bg} ${ach.color} tracking-widest w-fit`}>{ach.year}</span>
                       </div>
-                      <p className="font-mono text-[10px] md:text-[11px] leading-relaxed text-white/60 italic group-hover:text-white/80 transition-colors">{ach.description}</p>
+                      <p className="font-mono text-[12px] md:text-[13px] leading-relaxed text-white/60 italic group-hover:text-white/80 transition-colors">{ach.description}</p>
                     </div>
                     {ach.link && ach.link !== '#' && (
                       <a 
@@ -709,8 +732,8 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
         ───────────────────────────────────────────── */}
         <div id="contact" className="w-full flex flex-col items-center pb-[20vh] md:pb-[30vh] scroll-mt-[15vh] md:scroll-mt-[20vh]">
           <div className="text-center mb-12 md:mb-16 scroll-reveal opacity-0 px-4" style={{ animationDelay: '0.1s' }}>
-            <h2 className="font-mono text-[9px] md:text-[10px] tracking-[3px] md:tracking-[4px] text-[#ff50c8] font-bold mb-3 md:mb-4 animate-pulse">// INITIATE TRANSMISSION</h2>
-            <h1 className="font-mono text-3xl sm:text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-[#ff50c8] tracking-widest uppercase" style={{ textShadow: '0 0 20px rgba(255, 80, 200, 0.4)' }}>
+            <h2 className="font-mono text-[11px] md:text-[12px] tracking-[3px] md:tracking-[4px] text-[#ff50c8] font-bold mb-3 md:mb-4 animate-pulse">// INITIATE TRANSMISSION</h2>
+            <h1 className="font-mono text-4xl sm:text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-[#ff50c8] tracking-widest uppercase" style={{ textShadow: '0 0 20px rgba(255, 80, 200, 0.4)' }}>
               CONTACT ME
             </h1>
             <div className="w-16 md:w-24 h-px bg-gradient-to-r from-transparent via-[#ff50c8] to-transparent mx-auto mt-4 md:mt-6 shadow-[0_0_8px_rgba(255,80,200,0.5)]" />
@@ -720,7 +743,7 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
 
             <div className="flex-1 flex flex-col gap-4 md:gap-6">
               <div className="bg-[#060312]/60 backdrop-blur-md rounded-2xl border border-white/10 p-6 md:p-8 hover:border-[#ff50c8]/40 transition-colors duration-500 scroll-reveal opacity-0 translate-y-10" style={{ animationDelay: '0.2s' }}>
-                <h3 className="font-mono text-white text-lg md:text-xl font-bold mb-4 md:mb-6 tracking-widest">CONNECT</h3>
+                <h3 className="font-mono text-white text-xl md:text-2xl font-bold mb-4 md:mb-6 tracking-widest">CONNECT</h3>
                 <p className="font-mono text-white/60 text-xs md:text-sm mb-6 md:mb-8 leading-relaxed">
                   Ready to collaborate on pushing the boundaries of the digital frontier? Open a channel and let's explore what we can build together.
                 </p>
@@ -762,7 +785,7 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
               <form ref={formRef} className="relative z-10 flex flex-col gap-4 md:gap-6" onSubmit={sendEmail}>
                 <div className="flex flex-col md:flex-row gap-4 md:gap-6">
                   <div className="flex-1 flex flex-col gap-1.5 md:gap-2">
-                    <label className="font-mono text-[9px] md:text-[10px] text-white/50 tracking-widest uppercase">Designation / Name</label>
+                    <label className="font-mono text-[11px] md:text-[12px] text-white/50 tracking-widest uppercase">Designation / Name</label>
                     <input
                       type="text"
                       name="from_name"
@@ -772,7 +795,7 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
                     />
                   </div>
                   <div className="flex-1 flex flex-col gap-1.5 md:gap-2">
-                    <label className="font-mono text-[9px] md:text-[10px] text-white/50 tracking-widest uppercase">Comm Channel (Email)</label>
+                    <label className="font-mono text-[11px] md:text-[12px] text-white/50 tracking-widest uppercase">Comm Channel (Email)</label>
                     <input
                       type="email"
                       name="reply_to"
@@ -784,7 +807,7 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
                 </div>
 
                 <div className="flex flex-col gap-1.5 md:gap-2">
-                  <label className="font-mono text-[9px] md:text-[10px] text-white/50 tracking-widest uppercase">Signal Classification</label>
+                  <label className="font-mono text-[11px] md:text-[12px] text-white/50 tracking-widest uppercase">Signal Classification</label>
                   <div className="relative">
                     <select
                       name="subject"
@@ -802,7 +825,7 @@ const ScrollScene = ({ activeSection, setActiveSection, preloadedImages = [] }) 
                 </div>
 
                 <div className="flex flex-col gap-1.5 md:gap-2">
-                  <label className="font-mono text-[9px] md:text-[10px] text-white/50 tracking-widest uppercase">Encrypted Message</label>
+                  <label className="font-mono text-[11px] md:text-[12px] text-white/50 tracking-widest uppercase">Encrypted Message</label>
                   <textarea
                     rows="4"
                     name="message"
